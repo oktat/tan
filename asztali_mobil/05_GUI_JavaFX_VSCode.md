@@ -37,39 +37,6 @@ Látogassuk meg a következő weboldalt:
 
 A Scene Builder alapértelmezetten a felhasználó profiljába telepszik.
 
-### JavaFX beszerzése
-
-Erre a lépésre csak akkor van szükség, ha No build tools módban generálunk JavaFX projektet.
-
-Látogassuk meg a következő weboldalt:
-
-* [https://openjfx.io/](https://openjfx.io/) (2024)
-
-Ügyeljünk arra, hogy a 21-s JavaFX-nek, minimum 17-s Java szükséges. Használjunk LTS verziót.
-
-| JavaFX | Minium JDK |
-| - | - |
-| JavaFX 24 | JDK 21 |
-| JavaFX 23 | JDK 21 |
-| JavaFX 21 | JDK 17 |
-
-A weboldalon keressük meg az operációs rendszernek megfelelő csomagot, a kívánt verziót. Az architektúánál válasszuk ki a processzorunkat, ami valószínűleg x64 lesz. A **Type** legyen **SDK**.
-
-A letöltés után ezekhez hasonló fájlokat kapunk:
-
-* openjfx-23_windows-x64_bin-sdk.zip
-* openjfx-23_linux-x64_bin-sdk.zip
-
-Csomagoljuk ki őket programozói könyvtár gyűjteményünkbe. Legyen például:
-
-* Library
-
-A Library könyvtár lehet a felhasználó saját könyvtárába. Windowson például:
-
-* C:\Users\user\Library
-
-Elég a csomagban lévő lib könyvtár kicsomagolása.
-
 ### VSCode beállítása
 
 Szükséges bővítmények:
@@ -77,12 +44,22 @@ Szükséges bővítmények:
 * Extension Pack for Java
 * SceneBuilder extension for Visual Studio Code
 
+A **SceneBuilder extension for Visual Studio Code** bővítmény számára
+meg kell adni, hova lett telepítve a SceneBuilder.exe.
+
 Scene Builder beállítása:
 
 * F1 parancs panel
 * Configure Scene Builder path
 
-* c:\Users\janos\AppData\Local\SceneBuilder\
+A SceneBuilder az AppData könyvtárba telepszik alapértelmezés
+szerint Windowson.
+
+* c:\Users\user\AppData\Local\SceneBuilder\
+
+Linuon:
+
+* /opt/scenebuilder/
 
 ## Scene Builder használata
 
@@ -115,7 +92,7 @@ Nyissuk meg a parancs panelt, majd válasszuk a **Create Java Project** lehetős
 * Create Java Project
 * JavaFX - create from archetype
 
-Ezt követően adjuk meg a gorup Id-t. Például:
+Ezt követően adjuk meg a group Id-t. Például:
 
 * com.example
 
@@ -217,6 +194,23 @@ Az FXML fájl cseréje, tulajdonképpen a Scene cseréjét jelenti.
 
 ### Moduláris fejlesztés
 
+A JavaFX projektek moduláris szervezésüek.
+Ez a gyakorlaban a **module-info.java** fájl
+jelenlétét jelenti. Ebben a fájlban megadjuk
+milyen modult használunk másoktól, és mit
+teszünk elérhetővé másoknak.
+
+Legfontosabb kulcsszavak:
+
+* requires <másik_modul>: Jelzi a modulnak, hogy szüksége van egy másikra.
+* requires transitive: Aki ezt a modult használja, megkapja a hivatkozott modult is.
+* exports <csomag_neve>: Csak az így megjelölt csomagok publikus osztályai és tagjai válnak láthatóvá más modulok számára.
+* opens <csomag_neve>: Futási időben engedélyezi a reflexiót az adott csomagra. A reflexió azt jelenti, hogy a meg tudja vizsgálni az adott csomag felépítését.
+
+Egy új JavaFX projekt létrehozása után a module-info.java tartlma:
+
+_module-info.java_:
+
 ```java
 module com.example {
     requires javafx.controls;
@@ -292,11 +286,11 @@ A Button egy általános nyomógomb a JavaFX-ben.
 
 ![Két nyomógomb a pane konténeren](images/javafx/sc_two_button_on-pane.png)
 
-A képen két gombot láthatunk a egy Pane konténeren. Vegyük
+A képen két gombot láthatunk egy Pane konténeren. Vegyük
 észre, hogy az egyik ki van jelölve. Mindig van egy aktuális
-komponens vagy konténere ami ki van jelölve. Ha kattintok a
+komponens vagy konténer ami ki van jelölve. Ha kattintok a
 gombok mellé az ablakra, akkor a Pane konténer lesz kijelölve.
-Jobboldalon az **Inspector** részen, mindig a kijelölt
+Jobb oldalon az **Inspector** részen, mindig a kijelölt
 konténer vagy komponens tulajdonságait, elrendezését és
 eseménykezelését látjuk.
 
