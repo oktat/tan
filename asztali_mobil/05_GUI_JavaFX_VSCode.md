@@ -444,14 +444,48 @@ majd egyszerű ellenőrzést végez.
 
 ```java
 import javafx.scene.control.Alert;
+import javafx.scene.control.Alert.AlertType;
 
 //...
 
 Alert alert = new Alert(Alert.AlertType.INFORMATION);
+alert.setTitle("Címsor szövege");
 alert.setHeaderText(null);
-alert.setContentText("Hello World!");
+alert.setContentText("Üzenet\nakár\ntöbb\nsorba");
+
 alert.showAndWait();
 ```
+
+Ha szeretnénk, hogy az ablak közepén jelenjen meg az
+Alert párbeszédablak, az App osztályban vagyünk fel
+egy currentStage nevű statikus adattagot:
+
+_App.java_:
+
+```java
+    public static Stage currentStage;
+  //^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    @Override
+    public void start(Stage stage) throws IOException {
+        currentStage = stage;
+    //  ^^^^^^^^^^^^^^^^^^^^^
+        scene = new Scene(loadFXML("mainScene"), 640, 480);
+        stage.setScene(scene);
+        stage.show();
+    }
+```
+
+A start() metódusban adjuk át a stage objektum hivatkozását.
+
+Ezt követően az alert objektumnak állítsuk be a szülőablakot:
+
+```java
+alert.initOwner(App.currentStage);
+alert.setResizable(true);
+```
+
+Ha hosszabb szöveg is van a ContentText-ben, akkor szükség van a
+setResizable() metódushívásra is.
 
 ## Az initialize metódus
 
