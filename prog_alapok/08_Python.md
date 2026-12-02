@@ -28,6 +28,8 @@
 * [Lista](#lista)
 * [Tuple](#tuple)
 * [Függvények](#függvények)
+* [Szótár](#szótár)
+* [f-String](#f-string)
 * [Fájlkezelés](#fájlkezelés)
 
 ## A Python bemutatása
@@ -2055,6 +2057,149 @@ def haromszogTerulet(alap=0, magassag=0):
     return terulet
  
 print(haromszogTerulet(magassag=35, alap=30))
+```
+
+## Szótár
+
+```python
+employeeSzotar = {
+    'nev': 'Erős János',
+    'telepules': 'Szeged',
+    'fizetes': 395
+}
+print(employeeSzotar)
+print(employeeSzotar['nev'])
+print(employeeSzotar.get('nev'))
+employeeSzotar['nev'] = 'Kiss Mihály'
+```
+
+Bejárás:
+
+```python
+for kulcs in employeeSzotar:
+    print(kulcs)
+```
+
+```python
+for elem in employeeSzotar.values():
+    print(elem)
+```
+
+Kulcs- értékpárok:
+
+```python
+for kulcs, elem in employeeSzotar.items():
+    print(kulcs, elem)
+```
+
+Tartalmaz ilyen kulcsot?
+
+```python
+if 'fizetes' in employeeSzotar:
+    print('Van fizetés-kulcs')
+```
+
+Méret:
+
+```python
+print(len(employeeSzotar))
+```
+
+Plusz elem hozzáadása:
+
+```python
+employeeSzotar = {
+    'nev': 'Nagy János',
+    'telepules': 'Szolnok',
+    'fizetes': 398
+}
+
+employeeSzotar['beosztas'] = 'fejlesztő'
+```
+
+Elem törlése
+
+```python
+employeeSzotar.pop('beosztas')
+```
+
+Utoljára beszúrt elem törlése:
+
+```python
+employeeSzotar.popitem()
+```
+
+Elem törlése:
+
+```python
+del employeeSzotar['beosztas']
+```
+
+A szótár törlése:
+
+```python
+del employeeSzotar
+```
+
+Elemek törlése:
+
+```python
+employeeSzotar.clear()
+```
+
+Szótár másolása:
+
+```python
+ernoSzotar = employeeSzotar.copy()
+```
+
+Másolat másként:
+
+```python
+ernoSzotar = dict(employeeSzotar)
+```
+
+Szótár konstruktorral:
+
+```python
+employeeSzotar = dict(
+    nev = 'Nagy János',
+    telepules = 'Szolnok',
+    fizetes = 397
+)
+```
+
+## f-String
+
+Az f-Stringet a Python 3.6-ban vezették be.
+
+Lehetővé teszi változók behelyettesítését:
+
+```python
+name = 'Nagy János'
+city = 'Szolnok'
+print(f'Név: {name} Város: {city}')
+```
+
+Szótár kiíratása:
+
+```python
+employeeSzotar = { 'name': 'Nagy János', 'city': 'Szolnok' }
+print(f"{employee['name']}:{employee['city']}")
+```
+
+Formázás:
+
+```python
+num = 3.89234
+print(f'{num:.2f}')
+```
+
+Szélességgel:
+
+```python
+num = 3.89234
+print(f'{num:20.2f}')
 ```
 
 ## Fájlkezelés
